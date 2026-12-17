@@ -1,0 +1,6 @@
+{
+  "appId":"ir.pourgold.store",
+  "appName":"پورگلد",
+  "webDir":"www",
+  "server":{"androidScheme":"https"}
+}
