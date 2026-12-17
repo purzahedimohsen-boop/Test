@@ -32,6 +32,8 @@ jobs:
         run: npm run build
       - name: Generate Android project
         run: npx cap add android
+      - name: Apply original Pourgold app icon
+        run: node scripts/prepare-android-icon.mjs
       - name: Set Android SDK levels
         run: |
           sed -i 's/compileSdkVersion = .*/compileSdkVersion = 36/' android/variables.gradle || true
