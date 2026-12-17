@@ -5,10 +5,10 @@ const root = 'android/app/src/main/res';
 for (const density of ['mdpi','hdpi','xhdpi','xxhdpi','xxxhdpi']) {
   const dir = join(root, 'mipmap-' + density);
   await mkdir(dir, {recursive:true});
-  await writeFile(join(dir,'ic_launcher.jpg'),image);
-  await writeFile(join(dir,'ic_launcher_round.jpg'),image);
-  await writeFile(join(dir,'ic_launcher_foreground.jpg'),image);
-  await rm(join(dir,'ic_launcher_foreground.png'),{force:true});
+  for (const name of ['ic_launcher','ic_launcher_round','ic_launcher_foreground']) {
+    await writeFile(join(dir,name+'.jpg'),image);
+    await rm(join(dir,name+'.png'),{force:true});
+  }
 }
 const adaptive=join(root,'mipmap-anydpi-v26');
 await mkdir(adaptive,{recursive:true});
